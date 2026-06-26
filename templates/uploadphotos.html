@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload More Photos</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body class="upload-page">
+
+  <div class="upload-box" id="upload-box">
+    <h2 id="upload-title">Upload More Photos</h2>
+    <p id="upload-instructions">Add up to 5 new profile photos</p>
+
+    <form id="upload-form" action="{% url 'upload_photos' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+      <div class="file-group" id="file-group">
+        <input type="file" name="photo1" id="photo1">
+        <input type="file" name="photo2" id="photo2">
+        <input type="file" name="photo3" id="photo3">
+        <input type="file" name="photo4" id="photo4">
+        <input type="file" name="photo5" id="photo5">
+      </div>
+      <button type="submit" class="upload-btn" id="upload-btn">Upload Photos</button>
+    </form>
+  </div>
+
+</body>
+</html>

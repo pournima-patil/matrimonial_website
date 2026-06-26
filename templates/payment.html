@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Page</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      padding: 40px 10px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    p.amount {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #c0392b;
+      margin-bottom: 20px;
+    }
+    .option-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .option-buttons button {
+      width: 48%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: #2c3e50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .option-buttons button.active {
+      background: #c0392b;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button.pay-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: #c0392b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button.pay-btn:hover {
+      background: #a93226;
+    }
+    .payment-form {
+      display: none;
+    }
+    .payment-form.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registration Payment</h2>
+    <p class="amount">Pay ₹100 to complete your registration</p>
+
+    <!-- Payment Option Switch -->
+    <div class="option-buttons">
+      <button type="button" id="cardBtn" onclick="showForm('card')">Pay by Card</button>
+      <button type="button" id="upiBtn" onclick="showForm('upi')">Pay by UPI</button>
+    </div>
+
+    <!-- Card Payment Form -->
+    <form method="POST" action="{% url 'payment_success' %}" id="cardForm" class="payment-form">
+      {% csrf_token %}
+      <input type="hidden" name="method" value="card">
+
+      <div class="form-group">
+  <label>Full Name:</label>
+  <input type="text" name="full_name" required>
+</div>
+
+<div class="form-group">
+  <label>Email:</label>
+  <input type="email" name="email" required>
+</div>
+
+
+      <div class="form-group">
+        <label>Card Number:</label>
+        <input type="text" name="card_number" placeholder="1234 5678 9012 3456" required>
+      </div>
+
+      <div class="form-group">
+        <label>Expiry Date:</label>
+        <input type="text" name="expiry" placeholder="MM/YY" required>
+      </div>
+
+      <div class="form-group">
+        <label>CVV:</label>
+        <input type="password" name="cvv" placeholder="***" required>
+      </div>
+
+      <button type="submit" class="pay-btn">Pay ₹100</button>
+    </form>
+
+    <!-- UPI Payment Form -->
+    <form method="POST" action="{% url 'payment_success' %}" id="upiForm" class="payment-form">
+      {% csrf_token %}
+      <input type="hidden" name="method" value="upi">
+
+      <div class="form-group">
+  <label>Full Name:</label>
+  <input type="text" name="full_name" required>
+</div>
+
+<div class="form-group">
+  <label>Email:</label>
+  <input type="email" name="email" required>
+</div>
+
+
+      <div class="form-group">
+        <label>UPI ID:</label>
+        <input type="text" name="upi_id" placeholder="example@upi" required>
+      </div>
+
+      <button type="submit" class="pay-btn">Pay ₹100</button>
+    </form>
+  </div>
+
+  <script>
+    function showForm(type) {
+      document.getElementById("cardForm").classList.remove("active");
+      document.getElementById("upiForm").classList.remove("active");
+      document.getElementById("cardBtn").classList.remove("active");
+      document.getElementById("upiBtn").classList.remove("active");
+
+      if (type === "card") {
+        document.getElementById("cardForm").classList.add("active");
+        document.getElementById("cardBtn").classList.add("active");
+      } else {
+        document.getElementById("upiForm").classList.add("active");
+        document.getElementById("upiBtn").classList.add("active");
+      }
+    }
+
+    // Default show card form
+    showForm("card");
+  </script>
+</body>
+</html>

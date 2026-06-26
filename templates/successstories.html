@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block body_class %}white-bg{% endblock %}
+
+{% load static %}
+
+{% block title %}Success Stories - PerfectJodi{% endblock %}
+
+{% block extra_head %}
+<!-- External CSS -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- Internal CSS for Hamburger (same as before) -->
+<style>
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    padding: 10px;
+    z-index: 1100;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    display: block;
+    border-radius: 2px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #8b0000;
+    color: white;
+    position: relative;
+    z-index: 1000;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
+
+  .main-nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media screen and (max-width: 768px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .main-nav {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background-color: #8b0000;
+      padding: 15px;
+      border-radius: 10px;
+      width: 200px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .main-nav.active {
+      display: flex;
+    }
+
+    .main-nav a {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Success Stories Section -->
+<section class="success-section">
+  <h2>PerfectJodi Success Stories</h2>
+  <div class="stories-grid">
+    {% for story in stories %}
+    <div class="story">
+        <img src="{% static story.image_path %}" alt="{{ story.couple_names }}">
+        <h3>{{ story.couple_names }}</h3>
+        <p><em>{{ story.message }}</em></p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Internal JS for Hamburger (same as before) -->
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById("main-nav");
+    nav.classList.toggle("active");
+  }
+
+  document.addEventListener("click", function(e) {
+    const nav = document.getElementById("main-nav");
+    const hamburger = document.querySelector(".hamburger");
+    if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+      nav.classList.remove("active");
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<style>
+  /* ===== Global Styles ===== */
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-decoration: underline;
+  }
+
+  /* ===== Filter Form ===== */
+  .filter {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  label {
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  select {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin: 0 10px;
+  }
+
+  button {
+    padding: 5px 15px;
+    font-size: 14px;
+    background-color: #333333;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  button:hover {
+    background-color: #555555;
+  }
+
+  /* ===== Table ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto 50px auto;
+    font-size: 14px;
+  }
+
+  th, td {
+    border: 1px solid #000000;
+    padding: 10px 15px;
+    text-align: center;
+  }
+
+  th {
+    font-weight: bold;
+    background-color: #f0f0f0;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  tr:hover {
+    background-color: #eaeaea;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    table, th, td {
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+  }
+</style>
+
+<h1>Age-wise Report</h1>
+
+<!-- Filter Form -->
+<div class="filter">
+    <form method="get">
+        <label for="age">Age:</label>
+        <select name="age" id="age">
+            <option value="">All</option>
+            {% for age in age_list %}
+            <option value="{{ age }}" {% if selected_age == age|stringformat:"s" %}selected{% endif %}>{{ age }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Apply Filter</button>
+    </form>
+</div>
+
+<!-- Table of Users -->
+<table>
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Suspended</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.email }}</td>
+            <td>{{ user.gender }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.city }}</td>
+            <td>{{ user.is_suspended }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No records found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

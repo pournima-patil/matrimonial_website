@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inbox - PerfectJodi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body id="inbox-page">
+
+  <h2 class="inbox-heading">💌 Messages / Inbox</h2>
+
+  <div class="inbox-container">
+  {% for msg in messages %}
+    <div class="message-card">
+      {% if msg.sender_photo %}
+        <img src="data:image/jpeg;base64,{{ msg.sender_photo }}" alt="{{ msg.sender_name }}">
+      {% else %}
+        <img src="{% static 'images/default-profile.png' %}" alt="Default">  <!-- ✅ extension और path सही किया -->
+      {% endif %}
+
+      <div class="message-content">
+        <h3>{{ msg.sender_name }}</h3>
+        <p>{{ msg.message }}</p>
+        <button class="reply-btn"
+          onclick="location.href='/reply.html?id={{ msg.id }}&name={{ msg.sender_name }}'">Reply</button>
+      </div>
+    </div>
+  {% empty %}
+    <p class="no-messages">No messages yet.</p>
+  {% endfor %}
+  </div>
+
+  <style>
+  body#inbox-page {
+    background-image: url("{% static 'images/bg3.jpg' %}"); /* ✅ folder name ठीक किया */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
+  </style>
+
+</body>
+</html>

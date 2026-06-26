@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{% if page_gender == 'Male' %}Browse Boys{% elif page_gender == 'Female' %}Browse Girls{% else %}Browse Profiles{% endif %} - PerfectJodi
+{% endblock %}
+
+{% block content %}
+<style>
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: 700;
+    color: {% if page_gender == 'Male' %}#1E40AF{% elif page_gender == 'Female' %}#DB2777{% else %}#333{% endif %};
+}
+.profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.profile-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    padding: 30px 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.profile-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid {% if page_gender == 'Male' %}#3B82F6{% elif page_gender == 'Female' %}#F472B6{% else %}#888{% endif %};
+}
+.profile-card h3 {
+    margin-top: 15px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: {% if page_gender == 'Male' %}#1E40AF{% elif page_gender == 'Female' %}#DB2777{% else %}#333{% endif %};
+}
+.profile-card p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    color: #6B7280;
+}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.btn-view {
+    background: {% if page_gender == 'Male' %}#3B82F6{% elif page_gender == 'Female' %}#DB2777{% else %}#555{% endif %};
+    color: #fff;
+}
+.btn-view:hover {
+    transform: translateY(-2px);
+}
+.btn-login {
+    background: #9CA3AF;
+    color: #fff;
+}
+.btn-login:hover {
+    background: #6B7280;
+    transform: translateY(-2px);
+}
+</style>
+
+<div class="container">
+    <h1>
+        {% if page_gender == 'Male' %}Browse Boy Profiles
+        {% elif page_gender == 'Female' %}Browse Girl Profiles
+        {% else %}Browse Profiles
+        {% endif %}
+    </h1>
+
+    <div class="profiles-grid">
+        {% for p in profiles %}
+        <div class="profile-card">
+            <img src="/{{ p.image }}" alt="{{ p.name }}">
+
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.age }} years</p>
+            <p>{{ p.education }}</p>
+            <p>{{ p.location }}</p>
+
+            {% if request.session.user_id %}
+                {% if page_gender == 'Male' %}
+                    <a href="{% url 'bprofiledetail' p.personal.id %}" class="btn btn-view">View Full Profile</a>
+                {% elif page_gender == 'Female' %}
+                    <a href="{% url 'gprofiledetail' p.personal.id %}" class="btn btn-view">View Full Profile</a>
+                {% else %}
+                    <a href="#" class="btn btn-view">View Full Profile</a>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'userlogin' %}" class="btn btn-login">Login to View</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

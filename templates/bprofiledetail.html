@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% load static %}
+{% load base64_filters %}
+
+{% block title %}{{ personal.first_name }} {{ personal.last_name }}'s Profile{% endblock %}
+
+{% block extra_css %}
+<style>
+/* --- Profile Page --- */
+.profile-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 40px;
+}
+#profile-img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+#profile-details {
+    max-width: 600px;
+    background: #fff8f0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.section {
+    margin-top: 20px;
+}
+.section h3 {
+    margin-bottom: 10px;
+    color: #7c3aed; /* Accent color for headings */
+}
+.section p {
+    margin: 4px 0;
+}
+
+/* --- Action Buttons --- */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    justify-content: center;
+}
+.action-buttons .btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: none;
+    cursor: pointer;
+    min-width: 170px;
+    text-align: center;
+    font-size: 16px;
+}
+.btn-interest {
+    background: linear-gradient(135deg, #8B4513, #A0522D);
+    color: #fff;
+}
+.btn-interest:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+
+.btn-message {
+    background: linear-gradient(135deg, #D2691E, #FF7F50);
+    color: #fff;
+}
+.btn-message:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+
+.btn-shortlist {
+    background: linear-gradient(135deg, #DAA520, #FFD700);
+    color: #1f2937;
+}
+.btn-shortlist:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+
+.btn-report {
+    background: linear-gradient(135deg, #B22222, #FF4500);
+    color: #fff;
+}
+.btn-report:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+
+/* --- Modal --- */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left:0;top:0;width:100%;height:100%;
+    background: rgba(0,0,0,0.5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+.modal.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-content {
+    background:#fff8f0;
+    padding: 25px 30px;
+    border-radius: 15px;
+    width:450px;
+    max-width:90%;
+    position:relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    0% { transform: translateY(-20px); opacity:0; }
+    100% { transform: translateY(0); opacity:1; }
+}
+.modal-content h3 {
+    margin-bottom: 15px;
+    color: #8B4513; /* Brown accent for titles */
+    font-size: 20px;
+}
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.close {
+    position:absolute;
+    top:12px;
+    right:15px;
+    font-size:22px;
+    cursor:pointer;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+
+  <!-- Profile Image -->
+  {% if photos and photos.main_photo %}
+    <img id="profile-img" src="data:image/jpeg;base64,{{ photos.main_photo|b64encode }}" alt="{{ personal.first_name }}" />
+  {% else %}
+    <img id="profile-img" src="{% static 'images/default-profile.png' %}" alt="Default Profile" />
+  {% endif %}
+
+  <!-- Profile Info -->
+  <div id="profile-details">
+    <h2>{{ personal.first_name }} {{ personal.last_name }}</h2>
+    <p><strong>Email:</strong> {{ personal.email }}</p>
+    {% if age %}<p><strong>Age:</strong> {{ age }} years</p>{% endif %}
+    <p><strong>Height:</strong> {{ personal.height_feet }}'{{ personal.height_inches }}"</p>
+    <p><strong>Religion:</strong> {{ personal.religion }}</p>
+    <p><strong>Caste:</strong> {{ personal.caste }}</p>
+    <p><strong>Sub-caste:</strong> {{ personal.sub_caste }}</p>
+    <p><strong>Marital Status:</strong> {{ personal.marital_status }}</p>
+    <p><strong>Weight:</strong> {{ personal.weight }} kg</p>
+    <p><strong>Blood Group:</strong> {{ personal.blood_group }}</p>
+    <p><strong>Complexion:</strong> {{ personal.complexion }}</p>
+    <p><strong>Diet:</strong> {{ personal.diet }}</p>
+    <p><strong>Personality:</strong> {{ personal.personality }}</p>
+
+    {% if horoscope %}
+    <div class="section">
+      <h3>Horoscope</h3>
+      <p><strong>Birth Place:</strong> {{ horoscope.birth_place }}</p>
+      <p><strong>Birth Time:</strong> {{ horoscope.birth_time }}</p>
+      <p><strong>Rashi:</strong> {{ horoscope.rashi }}</p>
+      <p><strong>Manglik:</strong> {{ horoscope.manglik }}</p>
+    </div>
+    {% endif %}
+
+    {% if education %}
+    <div class="section">
+      <h3>Education & Profession</h3>
+      <p><strong>Education:</strong> {{ education.education_area }} - {{ education.education_details }}</p>
+      <p><strong>Occupation:</strong> {{ education.occupation_type }} - {{ education.occupation_details }}</p>
+      <p><strong>Income:</strong> {{ education.income }}</p>
+      <p><strong>Working Location:</strong> {{ education.working_location }}</p>
+    </div>
+    {% endif %}
+
+    {% if address %}
+    <div class="section">
+      <h3>Address</h3>
+      <p>{{ address.full_address }}</p>
+      <p>{{ address.city }}, {{ address.taluka }}, {{ address.district }}, {{ address.state }}</p>
+      <p><strong>Mobile:</strong> {{ address.mobile_no }}</p>
+      <p><strong>Email:</strong> {{ address.email }}</p>
+    </div>
+    {% endif %}
+
+    {% if family %}
+    <div class="section">
+      <h3>Family</h3>
+      <p><strong>Father:</strong> {{ family.father_name }} ({{ family.father_occupation }})</p>
+      <p><strong>Mother:</strong> {{ family.mother_name }} ({{ family.mother_occupation }})</p>
+      <p><strong>Brothers:</strong> {{ family.brothers }}</p>
+      <p><strong>Sisters:</strong> {{ family.sisters }}</p>
+    </div>
+    {% endif %}
+
+    {% if expectations %}
+    <div class="section">
+      <h3>Expectations</h3>
+      <p><strong>Qualification:</strong> {{ expectations.exp_qualification }}</p>
+      <p><strong>Profession:</strong> {{ expectations.exp_profession }}</p>
+      <p><strong>Caste:</strong> {{ expectations.exp_caste }}</p>
+      <p><strong>Marital Status:</strong> {{ expectations.exp_marital_status }}</p>
+      <p>{{ expectations.other_expectations }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a href="{% url 'send_interest' personal.id %}" class="btn btn-interest">❤️ Send Interest</a>
+      <button id="sendMsgBtn" class="btn btn-message">💬 Send Message</button>
+      <button id="shortlistBtn" class="btn btn-shortlist">⭐ Shortlist</button>
+      <button id="reportBtn" class="btn btn-report">🚩 Report / Block</button>
+    </div>
+    <p id="shortlistMsg" class="mt-2 text-center text-sm font-medium" style="display:none;"></p>
+
+  </div>
+</div>
+
+<!-- Modals -->
+<div id="messageModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>Send Message to {{ personal.first_name }}</h3>
+    <form id="sendMessageForm" method="POST" action="{% url 'send_message' personal.id %}">
+      {% csrf_token %}
+      <textarea name="message" placeholder="Type your message..." required></textarea>
+      <button type="submit" class="btn btn-message">Send</button>
+      <p id="successMsg" style="color:green; display:none; margin-top:10px;">Message sent successfully!</p>
+    </form>
+  </div>
+</div>
+
+<div id="reportModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>🚫 Report / Block {{ personal.first_name }}</h3>
+    <form id="reportForm" method="POST" action="{% url 'report_block_user' personal.id %}">
+      {% csrf_token %}
+      <select name="action_type" required>
+        <option value="report">Report</option>
+        <option value="block">Block</option>
+      </select>
+      <textarea name="reason" placeholder="Write reason..."></textarea>
+      <button type="submit" class="btn btn-report">Submit</button>
+      <p id="reportMsg" style="margin-top:10px;display:none;"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+// Setup Modals
+function setupModal(btnId, modalId){
+    const btn = document.getElementById(btnId);
+    const modal = document.getElementById(modalId);
+    const close = modal.querySelector('.close');
+    btn.onclick = () => modal.classList.add('show');
+    close.onclick = () => modal.classList.remove('show');
+    window.onclick = e => { if(e.target == modal) modal.classList.remove('show'); }
+}
+setupModal('sendMsgBtn','messageModal');
+setupModal('reportBtn','reportModal');
+
+// Send Message AJAX
+const form = document.getElementById('sendMessageForm');
+const successMsg = document.getElementById('successMsg');
+form.onsubmit = e => {
+    e.preventDefault();
+    const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+    fetch(form.action, { method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded","X-CSRFToken":csrfToken}, body: new URLSearchParams({message: form.message.value})})
+    .then(res=>res.ok ? (successMsg.style.display="block", form.reset()) : alert("Error"))
+    .catch(err=>console.error(err));
+};
+
+// Shortlist AJAX
+const shortlistBtn = document.getElementById("shortlistBtn");
+const shortlistMsg = document.getElementById("shortlistMsg");
+shortlistBtn.onclick = () => {
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    fetch("{% url 'shortlist_profile' personal.id %}", {method:"POST", headers:{"X-CSRFToken":csrfToken}})
+    .then(res=>res.json()).then(data=>{
+        shortlistMsg.style.display="block";
+        shortlistMsg.innerText = data.status==="success" ? "✅ Profile shortlisted!" : data.status==="exists" ? "⚠️ Already shortlisted!" : "❌ Error!";
+        shortlistMsg.style.color = data.status==="success" ? "green" : data.status==="exists" ? "orange" : "red";
+    }).catch(err=>console.error(err));
+};
+
+// Report AJAX
+const reportForm = document.getElementById("reportForm");
+const reportMsg = document.getElementById("reportMsg");
+reportForm.onsubmit = e => {
+    e.preventDefault();
+    const csrfToken = reportForm.querySelector('[name=csrfmiddlewaretoken]').value;
+    const formData = new FormData(reportForm);
+    fetch(reportForm.action, {method:"POST", headers:{"X-CSRFToken":csrfToken}, body: formData})
+    .then(res=>res.json()).then(data=>{
+        reportMsg.style.display="block";
+        reportMsg.innerText=data.message;
+        reportMsg.style.color=data.status==="success"?"green":"red";
+        if(data.status==="success") reportForm.reset();
+    }).catch(err=>console.error(err));
+};
+</script>
+{% endblock %}

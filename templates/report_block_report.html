@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Report & Block Report</title>
+<style>
+    body { font-family: Arial, sans-serif; background:#f8f9fa; margin:20px; }
+    h2 { color:#333; }
+    form { margin-bottom:20px; }
+    label { font-weight:bold; margin-right:10px; }
+    select, button { padding:5px 10px; margin-right:10px; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+    th { background:#e9ecef; }
+    tr:nth-child(even) { background:#f2f2f2; }
+    .summary { background:#fff; padding:10px; border:1px solid #ddd; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<h2>Reported & Blocked Users Report</h2>
+
+<!-- 🔍 Filter Form -->
+<form method="get">
+    <label>Action Type:</label>
+    <select name="action_type">
+        <option value="">All</option>
+        <option value="report" {% if selected_action == "report" %}selected{% endif %}>Report</option>
+        <option value="block" {% if selected_action == "block" %}selected{% endif %}>Block</option>
+    </select>
+
+    <label>Reason:</label>
+    <select name="reason">
+        <option value="">All</option>
+        <option value="abuse" {% if selected_reason == "abuse" %}selected{% endif %}>Abuse / Abusing</option>
+        <option value="fake" {% if selected_reason == "fake" %}selected{% endif %}>Fake Profile</option>
+        <option value="fraud" {% if selected_reason == "fraud" %}selected{% endif %}>Fraud / Scam</option>
+        <option value="other" {% if selected_reason == "other" %}selected{% endif %}>Other</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<!-- 📊 Summary Section -->
+<div class="summary">
+    <p><strong>Total Records:</strong> {{ total_entries }}</p>
+    <p><strong>Total Reports:</strong> {{ total_reports }}</p>
+    <p><strong>Total Blocks:</strong> {{ total_blocks }}</p>
+</div>
+
+<!-- 📋 Data Table -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Reporter</th>
+            <th>Reported User</th>
+            <th>Action Type</th>
+            <th>Reason</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rb in reports %}
+        <tr>
+            <td>{{ rb.id }}</td>
+            <td>{{ rb.reporter.first_name }} {{ rb.reporter.last_name }}</td>
+            <td>{{ rb.reported_user.first_name }} {{ rb.reported_user.last_name }}</td>
+            <td>{{ rb.action_type|title }}</td>
+            <td>{{ rb.get_reason_display }}</td>
+            <td>{{ rb.created_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" align="center">No records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

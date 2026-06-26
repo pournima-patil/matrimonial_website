@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - PerfectJodi{% endblock %}
+
+{% block content %}
+{% block extra_css %}
+<style>
+/* --- About Page Styling --- */
+#about {
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 60px 50px;
+  background: rgba(255, 255, 255, 0.65); /* slightly more transparent */
+  backdrop-filter: blur(10px) saturate(150%);
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 1s ease-in-out;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Heading Styling */
+#about h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #800000;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  font-family: "Merriweather", serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+#about h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #8b0000, #b22222);
+  margin: 12px auto 0 auto;
+  border-radius: 3px;
+}
+
+/* Paragraph Styling */
+.overlay .content p {
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: #2e2e2e;
+  text-align: justify;
+  margin-bottom: 22px;
+  font-family: "Poppins", sans-serif;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.overlay .content p:hover {
+  transform: translateX(6px);
+  color: #111;
+}
+
+/* Subtle animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #about {
+    margin: 40px 15px;
+    padding: 40px 20px;
+  }
+  #about h1 {
+    font-size: 2rem;
+  }
+  .overlay .content p {
+    font-size: 1rem;
+  }
+}
+</style>
+{% endblock %}
+
+<div class="container" id="about">
+  <h1>About PerfectJodi.com</h1>
+  <div class="overlay">
+    <div class="content">
+      <p>At PerfectJodi, we believe that marriages are made in heaven and matched with care. Our mission is to help individuals find a life partner who shares their values, dreams, and culture.</p>
+      <p>We are more than just a matrimony platform — we're a bridge between two souls looking to build a life together.</p>
+      <p>With a user-friendly interface, secure matchmaking, and personalized recommendations, we aim to make your partner search simple, safe, and successful.</p>
+      <p>We are a team of passionate developers, relationship experts, and designers dedicated to making your matchmaking journey smooth, transparent, and joyful.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

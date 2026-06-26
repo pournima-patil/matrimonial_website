@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Matches</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f7f8fa;
+    color: #333;
+}
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #1a1a1a;
+}
+.matches-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+.match-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+.match-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 24px rgba(0,0,0,0.12);
+}
+
+/* ===== Updated Profile Photo CSS ===== */
+.profile-photo {
+    width: 100%;
+    height: auto;           /* automatic height */
+    max-height: 250px;      /* max height to maintain card layout */
+    object-fit: contain;    /* poori image dikhegi, crop nahi hoga */
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+/* Match Percentage */
+.match-percentage {
+    display: inline-block;
+    background: #e6f4ff;
+    color: #004aad;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+/* Breakdown Panel */
+.details-container {
+    margin-top: 10px;
+    text-align: left;
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 12px;
+    display: none;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.03);
+    font-size: 14px;
+}
+.details-container ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.details-container li {
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+.matched {
+    color: green;
+    font-weight: 600;
+}
+.not-matched {
+    color: #c00;
+    font-weight: 600;
+}
+.toggle-btn {
+    cursor: pointer;
+    background: linear-gradient(45deg, #0066ff, #0044cc);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 50px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+    width: 100%;
+}
+.toggle-btn:hover {
+    background: linear-gradient(45deg, #0044cc, #002a80);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-photo {
+        max-height: 180px;
+    }
+}
+</style>
+</head>
+<body>
+<h2>💑 My Matches</h2>
+<div class="matches-container">
+{% for profile in all_matches %}
+<div class="match-card">
+    {% if profile.photo_base64 %}
+    <img src="data:image/jpeg;base64,{{ profile.photo_base64 }}" class="profile-photo" alt="Profile Photo">
+    {% else %}
+    <img src="{% static 'images/default.jpg' %}" class="profile-photo" alt="Default Photo">
+    {% endif %}
+    <h3>{{ profile.first_name }} {{ profile.last_name }}</h3>
+    <p>Age: {{ profile.age }}</p>
+    <p>Gender: {{ profile.gender }}</p>
+    <p>Caste: {{ profile.caste }}</p>
+    <p>Marital Status: {{ profile.marital_status }}</p>
+    <p>Education: {{ profile.education_area }}</p>
+    <p>Profession: {{ profile.occupation_type }}</p>
+    <span class="match-percentage">Match: {{ profile.match_percentage }}%</span>
+    <button class="toggle-btn" onclick="toggleDetails(this)">View Match Details</button>
+    <div class="details-container">
+        <ul>
+            {% for key, value in profile.match_breakdown.items %}
+            <li>
+                {{ key }}
+                {% if value %}
+                <span class="matched">✔</span>
+                {% else %}
+                <span class="not-matched">✖</span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% empty %}
+<p style="grid-column: 1 / -1; text-align:center;">No matches found.</p>
+{% endfor %}
+</div>
+<script>
+function toggleDetails(button) {
+    const details = button.nextElementSibling;
+    if (details.style.display === "block") {
+        details.style.display = "none";
+        button.textContent = "View Match Details";
+    } else {
+        details.style.display = "block";
+        button.textContent = "Hide Match Details";
+    }
+}
+</script>
+</body>
+</html>

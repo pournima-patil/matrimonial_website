@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f7f7f7;
+  color: #333;
+  padding: 40px 20px;
+}
+
+.payment-container {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.payment-container h1 {
+  text-align: center;
+  color: #a30000;
+  margin-bottom: 10px;
+}
+
+.payment-container p {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.plan-summary {
+  background: #fff7f7;
+  border: 1px solid #e5e5e5;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.plan-summary h2 {
+  color: #a30000;
+  margin-bottom: 5px;
+}
+
+.plan-summary span {
+  color: #444;
+}
+
+.plan-summary p {
+  font-size: 18px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.plan-summary ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.plan-summary ul li {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.payment-form h3 {
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.payment-form label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: bold;
+}
+
+.card-info input,
+.upi-info input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.card-details {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.card-details input {
+  flex: 1;
+}
+
+.btn-pay {
+  display: block;
+  margin: 30px auto 0;
+  background: #a30000;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-pay:hover {
+  background: #800000;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .card-details {
+    flex-direction: column;
+  }
+
+  .btn-pay {
+    width: 100%;
+  }
+}

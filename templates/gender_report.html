@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gender-wise Report | PerfectJodi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  /* ===== Global Styles ===== */
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 40px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-decoration: underline;
+  }
+
+  /* ===== Summary Cards ===== */
+  .summary {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+  }
+
+  .summary-card {
+    background-color: #f5f5f5;
+    border: 1px solid #ccc;
+    padding: 20px 40px;
+    border-radius: 6px;
+    text-align: center;
+    min-width: 180px;
+  }
+
+  .summary-card h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .summary-card p {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  /* ===== Filter Form ===== */
+  .filter {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  label {
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  select {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin: 0 10px;
+  }
+
+  button {
+    padding: 5px 15px;
+    font-size: 14px;
+    background-color: #333333;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  button:hover {
+    background-color: #555555;
+  }
+
+  /* ===== Table ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 50px;
+  }
+
+  th, td {
+    border: 1px solid #000000;
+    padding: 10px 15px;
+    text-align: center;
+  }
+
+  th {
+    font-weight: bold;
+    background-color: #e0e0e0;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  /* ===== Footer Note ===== */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    margin-top: 50px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .summary {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <h1>Gender-wise Report</h1>
+
+  <!-- Summary Section -->
+  <div class="summary">
+    <div class="summary-card">
+      <h2>Male Users</h2>
+      <p>{{ male_count }}</p>
+    </div>
+    <div class="summary-card">
+      <h2>Female Users</h2>
+      <p>{{ female_count }}</p>
+    </div>
+  </div>
+
+  <!-- Filter Form -->
+  <div class="filter">
+    <form method="get">
+      <label for="gender">Filter by Gender:</label>
+      <select name="gender" id="gender">
+        <option value="">All</option>
+        <option value="Male" {% if filters.gender == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if filters.gender == 'Female' %}selected{% endif %}>Female</option>
+      </select>
+      <button type="submit">Apply</button>
+    </form>
+  </div>
+
+  <!-- Data Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>City</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.email }}</td>
+        <td>{{ user.gender }}</td>
+        <td>{{ user.address.first.city }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3">No records found</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="footer">
+    PerfectJodi Matrimony - Academic Project Report
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Thank You</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: url('static/Images/thank.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+    #thank-box {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 10px;
+    }
+    #submit-btn {
+      margin-top: 20px;
+      background: crimson;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="thank-box">
+    <h2 id="thank-message">Thank You for Registering!</h2>
+    <button id="submit-btn" onclick="window.location.href='home.html'">Submit</button>
+  </div>
+</body>
+</html>

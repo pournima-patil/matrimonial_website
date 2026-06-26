@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}View Profile{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Hamburger is already handled in base.html */
+  
+  /* Profile image blur effect */
+  .profile-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .unblur {
+    filter: none !important;
+  }
+
+  .profile-img:hover {
+    cursor: not-allowed;
+  }
+
+  .profile-card {
+    text-align: center;
+    padding: 15px;
+    margin: 10px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background-color: white;
+    width: 150px;
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+  }
+
+  .btn {
+    margin-top: 10px;
+    padding: 6px 10px;
+    background-color: #900C3F;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container" id="profile-container">
+  <div class="header" id="profile-header">
+    <h1>View Profile</h1>
+  </div>
+
+  <div class="profiles" id="profiles-grid">
+    {% for profile in profiles %}
+      <div class="profile-card">
+        <img src="{% static profile.image %}" alt="{{ profile.name }}"
+         class="profile-img {% if request.session.user_id %}unblur{% endif %}"
+         title="{% if not request.session.user_id %}Please login to view full photo{% endif %}">
+        <h4>{{ profile.name }}</h4>
+        <p>{{ profile.age }} years</p>
+        {% if request.session.user_id %}
+          <a href="#" class="btn">View Full Profile</a>
+        {% else %}
+          <a href="{% url 'userlogin' %}" class="btn">Login to View</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

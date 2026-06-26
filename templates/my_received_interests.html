@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Received Interests{% endblock %}
+
+{% block content %}
+<div class="sent-interests-container">
+    <h2 class="page-title">📥 My Received Interests</h2>
+
+    <div class="table-wrapper">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Sender Name</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in interests %}
+                <tr>
+                    <!-- Sender Photo -->
+                    <td>
+                        {% with first_photo=i.sender.photos.first %}
+                            {% if first_photo %}
+                                <img src="{% url 'serve_photo' first_photo.id 'main_photo' %}" 
+                                     alt="Photo" 
+                                     class="profile-pic">
+                            {% else %}
+                                <img src="{% static 'Images/default_user.png' %}" 
+                                     alt="Default" 
+                                     class="profile-pic">
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+
+                    <!-- Sender Name -->
+                    <td>{{ i.sender.first_name }} {{ i.sender.last_name }}</td>
+
+                    <!-- Date -->
+                    <td>{{ i.created_at|date:"d M Y" }}</td>
+
+                    <!-- Status -->
+                    <td>
+                        {% if i.status == "Pending" %}
+                            <span class="status pending">⏳ Pending</span>
+                        {% elif i.status == "accepted" %}
+                            <span class="status accepted">✅ Accepted</span>
+                        {% else %}
+                            <span class="status rejected">❌ Rejected</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Action -->
+                    <td>
+                        {% if i.status == "Pending" %}
+                            <form method="post" action="{% url 'update_interest_status' i.id 'accepted' %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-accept">Accept</button>
+                            </form>
+                            <form method="post" action="{% url 'update_interest_status' i.id 'rejected' %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-reject">Reject</button>
+                            </form>
+                        {% else %}
+                            <span style="color: gray; font-size: 14px;">No Action</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="no-data">No interests received yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+/* Reusing Sent Interests CSS */
+.sent-interests-container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #ffffffd9;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.page-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #c62828;
+    margin-bottom: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.styled-table thead tr {
+    background-color: #c62828;
+    color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+}
+
+.styled-table th, 
+.styled-table td {
+    padding: 12px 15px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.styled-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+    background-color: #f9f9f9;
+}
+
+.styled-table tbody tr:hover {
+    background-color: #f1f1f1;
+    transition: 0.3s;
+}
+
+/* Profile Photo */
+.profile-pic {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+}
+
+/* Status badge */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.accepted {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* No data row */
+.no-data {
+    text-align: center;
+    font-style: italic;
+    color: #555;
+}
+
+/* Accept/Reject buttons */
+.btn-accept {
+    background: #2e7d32;
+    color: #fff;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn-accept:hover {
+    background: #1b5e20;
+}
+
+.btn-reject {
+    background: #c62828;
+    color: #fff;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn-reject:hover {
+    background: #8e0000;
+}
+</style>
+{% endblock %}

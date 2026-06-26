@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profile Details{% endblock %}
+
+{% block extra_css %}
+<style>
+  .profile-container {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #profile-img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  #profile-info {
+    max-width: 500px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  #profile-info h2 { color: #c0392b; margin-bottom: 20px; }
+  #profile-info p { font-size: 17px; line-height: 1.6; }
+  .premium-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+  .premium-btn:hover { background-color: #0b7dda; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+  <img id="profile-img" src="{% static profile.image %}" alt="{{ profile.name }}">
+  <div id="profile-info">
+    <h2>{{ profile.name }}</h2>
+    <p><strong>Age:</strong> {{ profile.age }}</p>
+    <p><strong>Height:</strong> {{ profile.height }}</p>
+    <p><strong>Religion:</strong> {{ profile.religion }}</p>
+    <p><strong>Caste:</strong> {{ profile.caste }}</p>
+    <p><strong>Education:</strong> {{ profile.education }}</p>
+    <p><strong>Profession:</strong> {{ profile.profession }}</p>
+    <p><strong>Location:</strong> {{ profile.location }}</p>
+    {% if request.session.premium %}
+      <p><strong>Contact:</strong> {{ profile.contact }}</p>
+    {% else %}
+      <p><strong>Contact:</strong> Only visible to Premium Members</p>
+      <a href="{% url 'plan' %}"><button class="premium-btn">Upgrade to View Contact</button></a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

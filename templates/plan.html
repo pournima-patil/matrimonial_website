@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Membership Plans - PerfectJodi{% endblock %}
+
+{% block extra_head %}
+<!-- External CSS -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- Internal CSS for Hamburger (same as before) -->
+<style>
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    padding: 10px;
+    z-index: 1100;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    display: block;
+    border-radius: 2px;
+  }
+
+  #main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #8b0000;
+    color: white;
+    position: relative;
+    z-index: 1000;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
+
+  .main-nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media screen and (max-width: 768px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .main-nav {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background-color: #8b0000;
+      padding: 15px;
+      border-radius: 10px;
+      width: 200px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .main-nav.active {
+      display: flex;
+    }
+
+    .main-nav a {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container" id="plan-container">
+  <h1 id="plan-heading">Unlock <span class="highlight">Premium</span> Matches</h1>
+
+  <div class="grid" id="plan-grid">
+    <!-- Free Plan -->
+    <div class="card" id="plan-free">
+      <img src="{% static 'images/free logo.jpg' %}" alt="Free Plan" />
+      <h3>Free Plan</h3>
+      <ul>
+        <li>Create profile & upload photos</li>
+        <li>Basic search filters</li>
+        <li>View limited profiles per day</li>
+        <li>No contact details access</li>
+      </ul>
+      <a href="{% url 'userlogin' %}" class="profile-btn" id="btn-free">Register Free</a>
+    </div>
+
+    <!-- Basic Plan -->
+    <div class="card" id="plan-basic">
+      <img src="{% static 'images/silver logo.jpg' %}" alt="Basic Plan" />
+      <h3>Basic Plan</h3>
+      <ul>
+        <li>Access 10 contact details</li>
+        <li>Membership Duration 10 Days</li>
+        <li>Chat access with mutual interest</li>
+      </ul>
+      <p class="price">Rs.599/-</p>
+      <a href="{% url 'basic_payment' %}">
+        <button class="profile-btn" id="btn-basic">Pay Now</button>
+      </a>
+    </div>
+
+    <!-- Premium Plan -->
+    <div class="card" id="plan-premium">
+      <img src="{% static 'images/gold logo.jpg' %}" alt="Premium Plan" />
+      <h3>Premium Plan</h3>
+      <ul>
+        <li>Unlimited personalized messages</li>
+        <li>Membership Duration 3 months</li>
+        <li>View unlimited contact details</li>
+      </ul>
+      <p class="price">Rs.1500/-</p>
+      <a href="{% url 'premium_payment' %}">
+        <button class="profile-btn" id="btn-premium">Pay Now</button>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Hamburger JS -->
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById("main-nav");
+    nav.classList.toggle("active");
+  }
+
+  document.addEventListener("click", function(e) {
+    const nav = document.getElementById("main-nav");
+    const hamburger = document.querySelector(".hamburger");
+    if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+      nav.classList.remove("active");
+    }
+  });
+</script>
+{% endblock %}

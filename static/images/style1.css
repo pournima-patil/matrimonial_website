@@ -1,0 +1,434 @@
+/* ===== Reset and Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+  background-color: #fff;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  background-image: url('marathi_web_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 40px 20px;
+  color: #fff;
+  height: 100vh;
+  position: relative;
+}
+
+/* ===== Navigation ===== */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav-buttons a {
+  color: #fff;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ===== Heading ===== */
+.heading {
+  margin-top: 100px;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ===== Search Box ===== */
+.search-box {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  margin-top: 40px;
+  border-radius: 10px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.age-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-field label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.search-field select,
+.search-field input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.search-btn {
+  background-color: #e91e63;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  align-self: center;
+  margin-top: auto;
+}
+
+/* ===== Why PerfectJodi Section ===== */
+.why-perfectjodi-section {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.feature-item {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.feature-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e91e63;
+  margin-top: 10px;
+}
+
+/* ===== Success Stories Section ===== */
+.success-stories-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.story-card {
+  background-color: #fdfdfd;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding-bottom: 25px;
+}
+
+.story-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+}
+
+.story-image-wrapper {
+  height: 200px;
+  overflow: hidden;
+}
+
+.story-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 15px 0 5px;
+  color: #222;
+}
+
+.story-quote {
+  font-size: 15px;
+  padding: 0 15px;
+  color: #555;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background-color: #222;
+  color: #fff;
+  padding: 40px 20px;
+}
+
+.footer-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-heading {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #ff4081;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li,
+.footer-column p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #ddd;
+}
+
+.footer-column a {
+  color: #ccc;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  text-decoration: underline;
+}
+
+.footer-image-container img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 10px;
+}
+
+
+/* ===== Reset and Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===== Plans Section ===== */
+.plans-section {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+  position: relative;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Back Arrow */
+.back-arrow {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  text-decoration: none;
+  font-size: 24px;
+  color: #e91e63;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.highlight {
+  color: #e91e63;
+  font-weight: bold;
+}
+
+/* ===== Cards Layout ===== */
+.cards-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* ===== Member Card ===== */
+.member-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  width: 300px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Card Top */
+.card-top {
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+.card-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* Card Title (optional if used) */
+.card-title {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Card Features */
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.card-features li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  display: flex;
+  align-items: flex-start;
+  color: #555;
+}
+
+.feature-bullet {
+  color: #e91e63;
+  margin-right: 8px;
+}
+
+/* Price */
+.card-price {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+/* ===== Buttons ===== */
+.card-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.gray-button {
+  background-color: #bbb;
+  color: white;
+}
+
+.gray-button:hover {
+  background-color: #999;
+}
+
+.orange-button {
+  background-color: #e91e63;
+  color: #fff;
+}
+
+.orange-button:hover {
+  background-color: #d81b60;
+}
+
+/* ===== Plan Colors (Optional Top Banner Backgrounds) ===== */
+.free-color {
+  background-color: #f2f2f2;
+  border-radius: 10px 10px 0 0;
+  padding: 15px;
+}
+
+.silver-color {
+  background-color: #e0e0e0;
+  border-radius: 10px 10px 0 0;
+  padding: 15px;
+}
+
+.gold-color {
+  background-color: #fdd835;
+  border-radius: 10px 10px 0 0;
+  padding: 15px;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .cards-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .back-arrow {
+    top: 10px;
+    left: 10px;
+    font-size: 20px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+}

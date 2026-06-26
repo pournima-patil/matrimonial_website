@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Who Viewed My Profile - PerfectJodi</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body class="with-bg">
+
+  <h2 class="heading">Who Viewed Your Profile</h2>
+
+  <div class="viewed-container">
+    {% for profile in profiles %}
+      <div class="viewer-card">
+        <img src="{% static profile.img %}" alt="{{ profile.name }}">
+        <div class="viewer-info">
+          <h3>{{ profile.name }}</h3>
+          <p>Age: {{ profile.age }} | {{ profile.city }}</p>
+          
+      {% if profile.gender == 'male' %}
+    <a href="{% url 'bprofiledetail' profile.id %}" class="view-btn">View Profile</a>
+{% else %}
+    <a href="{% url 'gprofiledetail' profile.id %}" class="view-btn">View Profile</a>
+{% endif %}
+
+    </div>
+
+      </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

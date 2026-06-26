@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+/* Active menu style */
+.main-nav a {
+  text-decoration: none;
+  color: #fff;                  /* Default color for non-active */
+  padding: 8px 16px;
+  display: inline-block;
+  border-radius: 20px;
+  font-weight: normal;
+  transition: background-color 0.3s ease; /* Only animate background */
+}
+
+/* Hover for non-active links only */
+.main-nav a:not(.active):hover {
+  background-color: #f0f0f0;
+  color: #b30000;
+}
+
+/* Active link normal and hover */
+.main-nav a.active,
+.main-nav a.active:hover {
+  background-color: #fff;       /* Active bg */
+  color: #b30000 !important;    /* Active text color */
+  font-weight: bold;
+}
+
+</style>
+  <meta charset="UTF-8">
+  <title>{% block title %}PerfectJodi{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}with-bg{% endblock %}">
+
+  <!-- Header -->
+  <header id="header">
+    <div class="logo">PerfectJodi</div>
+
+    <!-- Hamburger icon for mobile -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="main-nav">
+
+    <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+
+<a href="{% url 'browse_profiles_redirect' %}" 
+   class="{% if request.resolver_match.url_name == 'browse_profiles_redirect' or request.resolver_match.url_name == 'boyprofile' %}active{% endif %}">
+   Browse Profiles
+</a>
+
+
+<a href="{% url 'successstories' %}" class="{% if request.resolver_match.url_name == 'successstories' %}active{% endif %}">Happy story</a>
+
+<a href="{% url 'feedback' %}" class="{% if request.resolver_match.url_name == 'feedback' %}active{% endif %}">Feedback</a>
+
+<a href="{% url 'contactus' %}" class="{% if request.resolver_match.url_name == 'contactus' %}active{% endif %}">Contact</a>
+
+<a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+
+      {% block header_extra %}{% endblock %}
+      {% block login_menu %}{% endblock %}
+    </nav>
+  </header>
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeSidebar()">×</a>
+    <a href="{% url 'editprofile' %}" id="sidebar-editprofile">View / Edit Profile</a>
+    <a href="{% url 'mymatches' %}" id="sidebar-mymatches">My Matches</a>
+    <a href="{% url 'inbox' %}" id="sidebar-inbox">Messages / Inbox</a>
+    <a href="{% url 'viewedme' %}" id="sidebar-viewedme">Who Viewed My Profile</a>
+    <a href="{% url 'upload_photos' %}" id="sidebar-uploadphotos">Upload More Photos</a>
+    <a href="{% url 'my_sent_interests' %}" id="sidebar-mysentinterests">Sent Interests </a>
+    <a href="{% url 'my_received_interests' %}" id="sidebar-myreceivedinterests">Received Interests </a>
+    <a href="{% url 'my_shortlist' %}" id="sidebar-myshortlist">My Shortlist </a>
+    <a href="{% url 'logout' %}" id="sidebar-logout">Logout</a>
+  </div>
+
+  <!-- Main content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+
+      <!-- Social Links Column -->
+      <div class="footer-column" id="social-links">
+        <h3>Social Links</h3>
+        <div class="social-icons">
+          <a href="#"><img src="{% static 'images/insta.png' %}" alt="Instagram" /></a>
+          <a href="#"><img src="{% static 'images/facebook.png' %}" alt="Facebook" /></a>
+          <a href="#"><img src="{% static 'images/whatsapp.png' %}" alt="WhatsApp" /></a>
+        </div>
+        <ul class="footer-contact">
+          <li>📍 1304, Ganpati Peth, Sangli</li>
+          <li>📱 +91-9885462578</li>
+          <li>☎️ 02322246261</li>
+          <li>📧 perfectjodi@gmail.com</li>
+        </ul>
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="footer-column" id="quick-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="{% url 'browse_profiles_redirect' %}">View Profile</a></li>
+          <li><a href="{% url 'successstories' %}">Success Stories</a></li>
+          <li><a href="{% url 'contactus' %}">Contact Us</a></li>
+          <li><a href="{% url 'feedback' %}">Feedback Form</a></li>
+        </ul>
+      </div>
+
+      <!-- Services Column -->
+      <div class="footer-column" id="services">
+        <h3>Services</h3>
+        <ul>
+          <li>Sangli PerfectJodi</li>
+          <li>Kolhapur PerfectJodi</li>
+          <li>Pune PerfectJodi</li>
+          <li>Mumbai PerfectJodi</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; Powered by sanpurnam.pvt.ltd</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    /* Hamburger menu */
+    function toggleMenu() {
+      const nav = document.getElementById("main-nav");
+      nav.classList.toggle("active");
+    }
+
+    document.addEventListener("click", function(e) {
+      const nav = document.getElementById("main-nav");
+      const hamburger = document.querySelector(".hamburger");
+      if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+        nav.classList.remove("active");
+      }
+    });
+
+    /* Sidebar open/close */
+    function openSidebar() {
+      document.getElementById("sidebar").style.width = "250px";
+    }
+
+    function closeSidebar() {
+      document.getElementById("sidebar").style.width = "0";
+    }
+  </script>
+
+  {% block extra_js %}{% endblock %}
+
+  {% if messages %}
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+      {% for message in messages %}
+          Swal.fire({
+              icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
+              title: "{% if message.tags == 'success' %}Success!{% elif message.tags == 'error' %}Oops!{% elif message.tags == 'warning' %}Note{% else %}Info{% endif %}",
+              text: "{{ message }}",
+              confirmButtonText: "Close",
+              confirmButtonColor: "#1D4ED8",
+              backdrop: true,
+              customClass: { popup: 'rounded-xl shadow-lg' }
+          });
+      {% endfor %}
+  </script>
+  {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* ===== UPLOAD PHOTOS PAGE ===== */
+body.upload-page {
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.upload-box {
+  background: white;
+  padding: 30px;
+  margin-top: 60px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 600px;
+}
+
+.upload-box h2 {
+  text-align: center;
+  color: #8b0000;
+  margin-bottom: 10px;
+}
+
+.upload-box p {
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.file-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.file-group input[type="file"] {
+  flex: 1 1 45%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.upload-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 22px;
+  background-color: #8b0000;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.upload-btn:hover {
+  background-color: #5d0000;
+}

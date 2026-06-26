@@ -1,0 +1,134 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Reports</h1>
+
+<form method="get">
+    <!-- Gender Filter -->
+    <label>Gender:</label>
+    <select name="gender">
+        <option value="">All</option>
+        <option value="Male" {% if filters.gender == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if filters.gender == 'Female' %}selected{% endif %}>Female</option>
+    </select>
+
+    <!-- City Filter -->
+    <label>City:</label>
+    <input type="text" name="city" value="{{ filters.city }}">
+
+    <!-- Suspended Users Filter -->
+    <label>Suspended Users:</label>
+    <input type="checkbox" name="suspended" value="true" {% if filters.suspended == 'true' %}checked{% endif %}>
+
+    <!-- Age Filter -->
+    <label>Min Age:</label>
+    <input type="number" name="min_age" value="{{ filters.min_age }}" min="18">
+
+    <label>Max Age:</label>
+    <input type="number" name="max_age" value="{{ filters.max_age }}" min="18">
+
+    <!-- Feedback Filter -->
+    <label>Feedback Report:</label>
+    <input type="checkbox" name="feedback" value="true" {% if filters.feedback == 'true' %}checked{% endif %}>
+
+    <!-- Reported City Filter -->
+    <label>Report City:</label>
+    <input type="text" name="report_city" value="{{ filters.report_city }}">
+
+    <button type="submit">Filter</button>
+</form>
+
+<!-- Users Table -->
+<h2>Users</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>City</th>
+        <th>Age</th>
+        <th>Suspended</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.email }}</td>
+        <td>{{ user.gender }}</td>
+        <td>{{ user.address.first.city if user.address.first else '' }}</td>
+        <td>
+            {% if user.dob %}
+                {% with today=now|date:"Y-m-d" %}
+                    {{ today|date:"Y"|add:"-user.dob.year"|add:"0" }}
+                {% endwith %}
+            {% else %}
+                N/A
+            {% endif %}
+        </td>
+        <td>{{ user.is_suspended }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Feedback Table -->
+{% if feedbacks %}
+<h2>Feedbacks</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Name</th><th>Email</th><th>Contact</th><th>Subject</th><th>Message</th>
+    </tr>
+    {% for fb in feedbacks %}
+    <tr>
+        <td>{{ fb.name }}</td>
+        <td>{{ fb.email }}</td>
+        <td>{{ fb.contact }}</td>
+        <td>{{ fb.subject }}</td>
+        <td>{{ fb.message|truncatechars:50 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<!-- Reports Table -->
+<h2>Reports</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Reporter</th><th>Reported User</th><th>Action</th><th>Reason</th><th>Created At</th>
+    </tr>
+    {% for r in reports %}
+    <tr>
+        <td>{{ r.reporter.email }}</td>
+        <td>{{ r.reported_user.email }}</td>
+        <td>{{ r.action_type }}</td>
+        <td>{{ r.reason }}</td>
+        <td>{{ r.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<!-- Payment Report Table -->
+<h2>Payment Reports</h2>
+<p><strong>Total Payments:</strong> {{ total_payments }}</p>
+<p><strong>Total Revenue:</strong> ₹{{ total_revenue }}</p>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>User Email</th>
+        <th>Amount (₹)</th>
+        <th>Status</th>
+        <th>Transaction ID</th>
+        <th>Payment Date</th>
+    </tr>
+    {% for payment in payments %}
+    <tr>
+        <td>{{ payment.id }}</td>
+        <td>{{ payment.user.email }}</td>
+        <td>{{ payment.amount }}</td>
+        <td>{{ payment.status }}</td>
+        <td>{{ payment.transaction_id }}</td>
+        <td>{{ payment.created_at|date:"Y-m-d" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" style="text-align:center;">No payments found.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Browse Boys - PerfectJodi{% endblock %}
+
+{% block content %}
+<style>
+  /* ====== BODY & CONTAINER STYLES ====== */
+  body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+  }
+
+  .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+  }
+
+  h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1E40AF;
+      text-align: center;
+      margin-bottom: 50px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  }
+
+  /* ====== GRID LAYOUT ====== */
+  .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+  }
+
+  /* ====== PROFILE CARD ====== */
+  .profile-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+      padding: 30px 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  }
+
+  .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  }
+
+  .profile-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #3B82F6;
+      transition: transform 0.3s ease;
+  }
+
+  .profile-card img:hover {
+      transform: scale(1.05);
+  }
+
+  .profile-card h3 {
+      margin-top: 15px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1E40AF;
+  }
+
+  .profile-card p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+      color: #6B7280;
+  }
+
+  /* ====== BUTTON STYLES ====== */
+  .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin-top: 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+  }
+
+  .btn-view {
+      background: #3B82F6;
+      color: #fff;
+  }
+
+  .btn-view:hover {
+      background: #2563EB;
+      transform: translateY(-2px);
+  }
+
+  .btn-login {
+      background: #9CA3AF;
+      color: #fff;
+  }
+
+  .btn-login:hover {
+      background: #6B7280;
+      transform: translateY(-2px);
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 768px) {
+      h1 {
+          font-size: 2rem;
+      }
+  }
+
+</style>
+
+<div class="container">
+    <h1>Browse Boy Profiles</h1>
+
+    <div class="profiles-grid">
+        {% for boy in profiles %}
+        <div class="profile-card">
+            <img src="{{ boy.image }}" alt="{{ boy.name }}">
+
+            <h3>{{ boy.name }}</h3>
+            <p>{{ boy.age }} years</p>
+            <p>{{ boy.education }}</p>
+            <p>{{ boy.location }}</p>
+
+            {% if request.session.user_id %}
+                <a href="{% url 'bprofiledetail' boy.personal.id %}" class="btn btn-view">View Full Profile</a>
+            {% else %}
+                <a href="{% url 'userlogin' %}" class="btn btn-login">Login to View</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

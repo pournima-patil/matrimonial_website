@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home – PerfectJodi{% endblock %}
+
+{% block header_extra %}
+  <!-- Only on Home page: Dashboard icon -->
+   <span class="dashboard-icon" onclick="openSidebar()">
+    <img src="{% static 'Images/dash4.jpg' %}" alt="Dashboard" style="width: 30px; height: 30px; vertical-align: middle;" />
+  </span>
+{% endblock %}
+
+{% block content %}
+  <!-- ░ WELCOME & MARQUEE ░ -->
+  <section class="welcome-section" style="text-align: center; margin-top: 60px;"> <!-- increased margin-top -->
+  <h1 style="font-size: 2rem; margin-bottom: 10px; color: #fff;">{{ content.welcome_text }}</h1>
+  <marquee scrollamount="6" style="color: #fff; font-weight: bold;">
+    <img src="{{ content.marquee_image.url }}" alt="Love" style="height: 24px; margin-right: 10px;" />
+    {{ content.marquee_text }}
+  </marquee>
+</section>
+
+  <!-- ░ DASHBOARD CARDS ░ -->
+  <section class="dashboard" style="margin-top: 30px;">
+    <h2 style="margin-bottom: 20px;">Your Dashboard</h2>
+    <div class="cards" style="display: flex; flex-wrap: wrap; gap: 20px;">
+      {% for card in cards %}
+        <div class="card" style="flex: 1 1 200px; padding: 15px; border-radius: 10px; background: #f2f2f2;">
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+          <a href="{{ card.button_link }}" class="btn-small">{{ card.button_text }}</a>
+          {% if card.image %}
+            <img src="{{ card.image.url }}" alt="Card Image" style="max-width: 100%; margin-top: 10px;">
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <!-- My Interests -->
+      <div class="card" style="flex: 1 1 200px; padding: 15px; border-radius: 10px; background: #f2f2f2;">
+        <h3>My Interests</h3>
+        <p>Check interests you’ve sent or received</p>
+        <a href="{% url 'my_sent_interests' %}" class="btn-small">📤 Sent Interests</a>
+        <a href="{% url 'my_received_interests' %}" class="btn-small">📥 Received Interests</a>
+      </div>
+
+      <!-- ⭐ My Shortlist -->
+      <div class="card" style="flex: 1 1 200px; padding: 15px; border-radius: 10px; background: #f2f2f2;">
+        <h3>My Shortlist</h3>
+        <p>Profiles you have shortlisted</p>
+        <a href="{% url 'my_shortlist' %}" class="btn-small">⭐ View Shortlist</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

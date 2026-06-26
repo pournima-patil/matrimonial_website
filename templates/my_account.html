@@ -1,0 +1,72 @@
+
+
+{% extends "base.html" %}
+{% load static %}
+{% load base64_filters %}
+
+
+{% block title %}My Account – PerfectJodi{% endblock %}
+
+{% block content %}
+<div class="flex justify-center mt-8">
+  <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md">
+
+    <!-- ✅ Photo Section -->
+    <div class="text-center mb-6">
+      {% if photos and photos.main_photo %}
+        <img src="data:image/jpeg;base64,{{ photos.main_photo|b64encode }}" 
+             class="mx-auto rounded-full shadow-md w-28 h-28 object-cover mb-3">
+      {% else %}
+        <div class="mb-3 text-gray-500">
+          <p class="mb-1 text-red-500 font-semibold">⚠️ Photo Upload Pending</p>
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="main_photo" class="mb-3">
+            <button name="upload_photo"
+                    class="px-4 py-2 bg-blue-500 text-white font-semibold rounded-full shadow hover:bg-blue-600">
+              ⬆️ Upload Photo
+            </button>
+          </form>
+          <p class="text-sm text-gray-500">You can keep your Photos private.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- ✅ Account Options -->
+    <div class="grid grid-cols-2 gap-4 text-gray-700 text-sm">
+      
+      <a href="{% url 'editprofile' %}" class="flex flex-col items-center p-3 rounded-lg hover:bg-gray-100">
+        <span class="text-2xl">👤</span>
+        My Profile
+      </a>
+
+      <a href="{% url 'email_alerts' %}" class="flex flex-col items-center p-3 rounded-lg hover:bg-gray-100">
+        <span class="text-2xl">📧</span>
+        Email / SMS Alerts
+      </a>
+
+      <a href="{% url 'account_settings' %}" class="flex flex-col items-center p-3 rounded-lg hover:bg-gray-100">
+        <span class="text-2xl">⚙️</span>
+        Account Settings
+      </a>
+
+      <a href="{% url 'privacy_options' %}" class="flex flex-col items-center p-3 rounded-lg hover:bg-gray-100">
+        <span class="text-2xl">🔒</span>
+        Privacy Options
+      </a>
+
+      <a href="{% url 'contact_filters' %}" class="flex flex-col items-center p-3 rounded-lg hover:bg-gray-100">
+        <span class="text-2xl">🎚️</span>
+        Contact Filters
+      </a>
+
+      <a href="{% url 'logout' %}" class="flex flex-col items-center p-3 rounded-lg text-red-500 hover:bg-gray-100">
+        <span class="text-2xl">⏻</span>
+        Logout
+      </a>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}

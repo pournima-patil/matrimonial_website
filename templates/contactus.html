@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - PerfectJodi{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body { font-family: 'Poppins', sans-serif; background: url("{% static 'images/bg-contact.jpg' %}") no-repeat center center/cover; margin:0; padding:0;}
+.contact-container { display:flex; justify-content:center; align-items:center; min-height:90vh; padding:40px 15px; }
+.contact-card { display:grid; grid-template-columns:1fr 1fr; background:rgba(255,255,255,0.15); backdrop-filter:blur(12px); border-radius:20px; box-shadow:0 8px 30px rgba(0,0,0,0.4); overflow:hidden; max-width:1000px; width:100%; animation:fadeIn 0.8s ease-in-out; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+.contact-info { padding:40px 30px; color:#fff; display:flex; flex-direction:column; justify-content:center; background:rgba(0,0,0,0.35); }
+.contact-info h1 { font-size:32px; margin-bottom:8px; font-weight:700; text-shadow:0px 2px 6px rgba(0,0,0,0.5); }
+.contact-info h2 { font-size:16px; font-weight:400; margin-bottom:25px; opacity:0.9; }
+.contact-info p { font-size:15px; display:flex; align-items:center; gap:10px; margin:10px 0; transition: transform 0.3s ease; }
+.contact-info p:hover { transform:translateX(5px); }
+.contact-info i { font-size:18px; color:#fff; width:25px; text-align:center; }
+.contact-form { padding:40px 30px; background: rgba(255, 255, 255, 0.6); backdrop-filter:blur(10px); border-left:1px solid rgba(255,255,255,0.3); }
+.form-group { margin-bottom:15px; }
+label { display:block; font-weight:600; margin-bottom:5px; color:#222; }
+input, textarea { width:100%; padding:12px; border:1px solid rgba(0,0,0,0.2); border-radius:10px; font-size:15px; background: rgba(255,255,255,0.7); }
+input:focus, textarea:focus { border-color:#b91c1c; box-shadow:0 0 8px rgba(185,28,28,0.4); outline:none; background: rgba(255,255,255,0.9);}
+textarea { resize:none; height:120px; }
+.btn-submit { width:100%; padding:14px; background: linear-gradient(135deg, #b91c1c, #ff6b6b); color:white; border:none; border-radius:12px; font-size:16px; font-weight:600; cursor:pointer; margin-top:10px; box-shadow:0 4px 15px rgba(185,28,28,0.4); transition:all 0.3s ease-in-out;}
+.btn-submit:hover { background:linear-gradient(135deg,#8a1313,#e63946); transform:scale(1.02); }
+.alert-success { background:#d1fae5; color:#065f46; padding:12px; border-radius:6px; margin-bottom:15px;}
+.alert-error { background:#fee2e2; color:#991b1b; padding:12px; border-radius:6px; margin-bottom:15px;}
+@media (max-width:768px) { .contact-card { grid-template-columns:1fr; } .contact-info { text-align:center; padding:30px 20px; } }
+</style>
+
+<div class="contact-container">
+  <div class="contact-card">
+    <div class="contact-info">
+      <h1>Contact Us</h1>
+      <h2>PerfectJodi.com</h2>
+      {% if contact_info %}
+        <p><i class="fa-solid fa-location-dot"></i> {{ contact_info.address }}</p>
+        <p><i class="fa-solid fa-phone"></i> {{ contact_info.phone }}</p>
+        <p><i class="fa-solid fa-envelope"></i> {{ contact_info.email }}</p>
+        <p><i class="fa-solid fa-landmark"></i> {{ contact_info.telephone }}</p>
+        <p><i class="fa-solid fa-clock"></i> {{ contact_info.office_hours }}</p>
+      {% else %}
+        <p><i class="fa-solid fa-location-dot"></i> 1304, 13th Floor, Ganpati Peth, Sangli 416416</p>
+        <p><i class="fa-solid fa-phone"></i> +91-9885462578</p>
+        <p><i class="fa-solid fa-envelope"></i> perfectjodi@gmail.com</p>
+        <p><i class="fa-solid fa-landmark"></i> 02322246261</p>
+      {% endif %}
+    </div>
+
+    <div class="contact-form">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="{% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+     <form method="post" action="{% url 'contact_us' %}">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit number" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

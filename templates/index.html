@@ -1,0 +1,328 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}PerfectJodi - Home{% endblock %}
+
+{% block login_menu %}
+  {% if request.session.user_id %}
+    <a href="{% url 'logout' %}" class="btn-nav">Logout</a>
+  {% else %}
+    <a href="{% url 'userlogin' %}" class="btn-nav">Login</a>
+  {% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>
+/* ===== Responsive Hamburger Menu ===== */
+@media screen and (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .hero-nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background-color: #8b0000;
+    padding: 15px;
+    border-radius: 10px;
+    width: 200px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .hero-nav.active {
+    display: flex;
+  }
+
+  .hero-nav a {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+}
+
+/* ===== Search Bar Styles ===== */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.search-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-field label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.btn-search {
+  background-color: #8b0000;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-search:hover {
+  background-color: #c0392b;
+}
+
+/* Responsive Search Form */
+@media screen and (max-width: 768px) {
+  .search-form {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+}
+
+/* ===== Safety Section ===== */
+.safety-section {
+  padding: 50px 20px;
+  background-color: #fefefe;
+  text-align: center;
+}
+
+.safety-section h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #8b0000;
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.safety-item {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.safety-item:hover {
+  transform: translateY(-5px);
+}
+
+.safety-item img {
+  width: 50px;
+  margin-bottom: 10px;
+}
+
+.safety-item h4 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.safety-item p {
+  font-size: 14px;
+  color: #666;
+}
+
+.privacy-link {
+  margin-top: 30px;
+}
+
+.privacy-link a {
+  color: #c0392b;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.privacy-link a:hover {
+  text-decoration: underline;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-container">
+  <!-- Image Slider -->
+  <div class="image-slider">
+    <img src="{% static 'images/wedding10.jpg' %}" alt="Slide 1">
+    <img src="{% static 'images/wedding9.jpg' %}" alt="Slide 2">
+    <img src="{% static 'images/wedding12.jpg' %}" alt="Slide 3">
+  </div>
+
+  <!-- Hero Content -->
+  <div class="hero-content">
+    <h1>Dream it. Believe it. Make it happen!!</h1>
+  </div>
+
+  <!-- Search Form -->
+  <div class="search-bar">
+    <form action="{% url 'search_profiles' %}" method="get" class="search-form">
+      <div class="search-field">
+        <label>Looking For</label>
+        <select name="gender" required>
+          <option value="">Groom / Bride</option>
+          <option value="Male">Groom</option>
+          <option value="Female">Bride</option>
+        </select>
+      </div>
+
+      <div class="search-field">
+        <label>Age From</label>
+        <input type="number" name="age_from" placeholder="18" />
+      </div>
+
+      <div class="search-field">
+        <label>Age To</label>
+        <input type="number" name="age_to" placeholder="35" />
+      </div>
+
+      <div class="search-field">
+        <label>Religion</label>
+        <select name="religion">
+          <option value="">Any</option>
+          <option>Hindu</option>
+          <option>Muslim</option>
+          <option>Christian</option>
+          <option>Jain</option>
+        </select>
+      </div>
+
+      <div class="search-field">
+  {% if request.session.user_id %}
+    <!-- User logged in -->
+    <button type="submit" class="btn-search">Search Partner</button>
+  {% else %}
+    <!-- User not logged in -->
+    <a href="#" onclick="redirectToLogin()" class="btn-search"
+       style="text-decoration:none; display:inline-block; text-align:center;">
+       Search Partner
+    </a>
+  {% endif %}
+</div>
+
+<script>
+function redirectToLogin() {
+  // form field values collect karo
+  const gender = document.querySelector('[name="gender"]').value;
+  const ageFrom = document.querySelector('[name="age_from"]').value;
+  const ageTo = document.querySelector('[name="age_to"]').value;
+  const religion = document.querySelector('[name="religion"]').value;
+
+  // search_profiles ke liye query string banao
+  let params = new URLSearchParams();
+  if (gender) params.append("gender", gender);
+  if (ageFrom) params.append("age_from", ageFrom);
+  if (ageTo) params.append("age_to", ageTo);
+  if (religion) params.append("religion", religion);
+
+  // next URL banao
+  let nextUrl = "{% url 'search_profiles' %}" + (params.toString() ? "?" + params.toString() : "");
+
+  // login page par redirect karo with next
+  window.location.href = "{% url 'userlogin' %}?next=" + encodeURIComponent(nextUrl);
+}
+</script>
+
+    </form>
+  </div>
+</div>
+
+<!-- Why PerfectJodi Section -->
+<section class="why-section" id="whyus">
+  <h2>Why PerfectJodi.com?</h2>
+  <div class="why-grid">
+    {% for item in reasons %}
+    <div class="why-item">
+      <img src="{% static item.icon %}" alt="icon" />
+      <p>
+        <strong>{{ item.title }}</strong><br/>
+        {{ item.heading }}<br/>
+        {{ item.description }}
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Success Stories -->
+<section class="stories-section" id="success">
+  <h2>PerfectJodi Success Stories</h2>
+  <div class="story-cards">
+    {% for story in stories %}
+    <div class="story-card">
+      <img src="{% static story.image_path %}" alt="{{ story.couple_names }}" />
+      <h3>{{ story.couple_names }}</h3>
+      <p><em>{{ story.message }}</em></p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Steps Section -->
+<section class="steps-section">
+  <h2>Four Simple Steps to find your Life Partner</h2>
+  <div class="steps">
+    {% for step in steps %}
+    <div class="step">
+      <div class="step-icon">
+        <img src="{{ step.image.url }}" alt="{{ step.title }}">
+        <div class="step-number">{{ step.step_number|add:"0" }}</div>
+      </div>
+      <h3>{{ step.title }}</h3>
+      <p>{{ step.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="register-button">
+    <a href="registration.html" class="register-btn">Register FREE</a>
+  </div>
+</section>
+
+<!-- 🔒 Safety & Privacy Promise Section -->
+<section class="safety-section">
+  <h2>Your Safety & Privacy Is Our Priority</h2>
+  <div class="safety-grid">
+    <div class="safety-item">
+      <img src="{% static 'images/verified.jpg' %}" alt="Verified" />
+      <h4>Profile Verification</h4>
+      <p>We verify each profile manually to ensure authenticity and prevent fake users.</p>
+    </div>
+    <div class="safety-item">
+      <img src="{% static 'images/secure.png' %}" alt="Secure Payment" />
+      <h4>100% Secure Payment</h4>
+      <p>Your transactions are protected with industry-standard encryption.</p>
+    </div>
+    <div class="safety-item">
+      <img src="{% static 'images/privacy.png' %}" alt="Privacy" />
+      <h4>Privacy Protection</h4>
+      <p>Your personal details are kept confidential and never shared without consent.</p>
+    </div>
+    <div class="safety-item">
+      <img src="{% static 'images/No-fake.png' %}" alt="No Fake Profiles" />
+      <h4>No Fake Profiles</h4>
+      <p>Our moderation team actively removes fake or suspicious accounts.</p>
+    </div>
+  </div>
+  <div class="privacy-link">
+    <a href="#">🔒 Read Our Privacy Policy</a>
+  </div>
+</section>
+{% endblock %}

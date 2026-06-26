@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Login</title>
+
+  <style>
+    body.login-page {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center; /* Horizontal center */
+      align-items: center;     /* Vertical center */
+      background: url('static/Images/bg.jpg') no-repeat center center / cover;
+    }
+
+    /* --- Glassmorphism Login Container --- */
+    .login-container {
+      width: 360px;
+      max-width: 90%;
+      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.15); /* Transparent white */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    .login-container h2 {
+      margin-bottom: 30px;
+      font-size: 26px;
+      font-weight: 600;
+      color: #fff; /* Heading color same as before */
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #f0f0f0; /* Label color same */
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-group input:focus {
+      border-color: #e74c3c;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    button#loginBtn {
+      width: 100%;
+      padding: 12px;
+      background-color: #e74c3c; /* Button color same */
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button#loginBtn:hover {
+      background-color: #c0392b; /* Hover color same */
+    }
+
+    .register-text {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #f0f0f0; /* Register text same */
+      text-align: center;
+    }
+
+    .register-link {
+      color: #e74c3c; /* Link color same */
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .register-link:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: #ff6b6b; /* Error message same */
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body class="login-page">
+
+  <div class="login-container">
+    <h2>Login Your Account</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="error-message">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'userlogin' %}" autocomplete="off">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input 
+      type="email" 
+      name="email" 
+      id="email" 
+      placeholder="Enter your email" 
+      required 
+      autocomplete="off">
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input 
+      type="password" 
+      name="password" 
+      id="password" 
+      placeholder="Enter your password" 
+      required 
+      autocomplete="new-password">
+  </div>
+
+  <button type="submit" id="loginBtn">Login</button>
+</form>
+
+    <p class="register-text">Don't have an account? 
+      <a href="{% url 'register' %}" class="register-link">Create an Account</a>
+    </p>
+  </div>
+
+</body>
+</html>

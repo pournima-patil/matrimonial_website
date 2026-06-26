@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Successful - PerfectJodi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    .success-container {
+      max-width: 500px;
+      margin: 100px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .success-icon {
+      font-size: 64px;
+      color: #28a745;
+    }
+
+    h2 {
+      color: #333;
+      margin-top: 20px;
+    }
+
+    p {
+      color: #555;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 25px;
+      background-color: #a30000;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .button:hover {
+      background-color: #700000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="success-container">
+    <div class="success-icon">✅</div>
+    <h2>Payment Successful!</h2>
+    <p>Thank you for your payment of ₹100.</p>
+    <p>You can now view the full profile.</p>
+
+    <a id="viewProfileButton" class="button" href="#">View Full Profile</a>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const profileId = urlParams.get("id");
+
+    if (profileId) {
+      // Store paid profile ID in localStorage
+      let paidProfiles = JSON.parse(localStorage.getItem("paidProfiles")) || [];
+
+      if (!paidProfiles.includes(profileId)) {
+        paidProfiles.push(profileId);
+        localStorage.setItem("paidProfiles", JSON.stringify(paidProfiles));
+      }
+
+      // Redirect button link
+      document.getElementById("viewProfileButton").href = `profiledetail.html?id=${profileId}`;
+    } else {
+      // Hide button if no id found
+      document.getElementById("viewProfileButton").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

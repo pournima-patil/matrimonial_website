@@ -1,0 +1,152 @@
+{% load static %}
+{% load base64_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Shortlist - PerfectJodi</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #e60023;
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+    .profiles-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .profile-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 18px;
+      width: 280px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .profile-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .profile-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .profile-card h3 {
+      margin: 8px 0 5px;
+      color: #333;
+      font-size: 20px;
+    }
+    .profile-card p {
+      margin: 3px 0;
+      color: #666;
+      font-size: 14px;
+    }
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      flex: 1;
+      text-align: center;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .btn-view {
+      background: #007bff;
+      color: white;
+    }
+    .btn-view:hover {
+      background: #0056b3;
+    }
+    .btn-remove {
+      background: #dc3545;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-remove:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+  <h2>⭐ My Shortlisted Profiles</h2>
+
+  <div class="profiles-container">
+    {% if shortlisted_profiles %}
+      {% for entry in shortlisted_profiles %}
+        <div class="profile-card">
+
+          <!-- Profile Image -->
+          {% if entry.shortlisted_user.base64_photo %}
+            <img src="data:image/jpeg;base64,{{ entry.shortlisted_user.base64_photo }}" alt="{{ entry.shortlisted_user.first_name }}">
+          {% else %}
+            <img src="{% static 'images/default-profile.jpg' %}" alt="Default">
+          {% endif %}
+
+          <!-- Name -->
+          <h3>{{ entry.shortlisted_user.first_name }} {{ entry.shortlisted_user.last_name }}</h3>
+
+          <!-- Extra Details -->
+          <p><strong>Age:</strong> {{ entry.shortlisted_user.age|default:"N/A" }}</p>
+          <p><strong>City:</strong> {{ entry.shortlisted_user.city|default:"N/A" }}</p>
+
+          <!-- Education & Occupation -->
+          {% with entry.shortlisted_user.education_professional.first as edu %}
+            <p><strong>Education:</strong> 
+              {% if edu %}
+                {{ edu.education_area|default:"N/A" }} - {{ edu.education_details|default:"N/A" }}
+              {% else %}
+                N/A
+              {% endif %}
+            </p>
+            <p><strong>Occupation:</strong> 
+              {% if edu %}
+                {{ edu.occupation_type|default:"N/A" }} - {{ edu.occupation_details|default:"N/A" }}
+              {% else %}
+                N/A
+              {% endif %}
+            </p>
+          {% endwith %}
+
+          <!-- Actions -->
+          <div class="actions">
+            {% if entry.shortlisted_user.gender|lower == "male" %}
+              <a href="{% url 'bprofiledetail' entry.shortlisted_user.id %}" class="btn btn-view">View</a>
+            {% else %}
+              <a href="{% url 'gprofiledetail' entry.shortlisted_user.id %}" class="btn btn-view">View</a>
+            {% endif %}
+
+            <form method="post" action="{% url 'remove_shortlist' entry.shortlisted_user.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-remove">Remove</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="text-align:center; font-size:16px; color:#666;">No profiles shortlisted yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

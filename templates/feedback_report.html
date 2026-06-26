@@ -1,0 +1,54 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>🗒️ Feedback Report</h1>
+
+<!-- Filter Form -->
+<form method="get" style="margin-bottom:20px;">
+    <label>Search:</label>
+    <input type="text" name="search" value="{{ search }}" placeholder="Search name, email, subject...">
+
+    <label>From:</label>
+    <input type="date" name="date_from" value="{{ date_from }}">
+
+    <label>To:</label>
+    <input type="date" name="date_to" value="{{ date_to }}">
+
+    <button type="submit">Filter</button>
+    <a href="{% url 'feedback_report' %}" style="margin-left:10px;">Reset</a>
+</form>
+
+<p><strong>Total Feedbacks:</strong> {{ total_feedbacks }}</p>
+
+<!-- Feedback Table -->
+<table border="1" cellpadding="6" cellspacing="0" width="100%">
+    <thead>
+        <tr style="background-color:#f1f1f1;">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Submitted At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fb in feedbacks %}
+        <tr>
+            <td>{{ fb.id }}</td>
+            <td>{{ fb.name }}</td>
+            <td>{{ fb.email }}</td>
+            <td>{{ fb.contact }}</td>
+            <td>{{ fb.subject }}</td>
+            <td>{{ fb.message|truncatechars:50 }}</td>
+            <td>{{ fb.submitted_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" align="center">No feedbacks found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
